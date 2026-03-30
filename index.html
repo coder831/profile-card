@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f4f8;
+      --card-bg: #ffffff;
+      --text: #1a202c;
+      --subtext: #4a5568;
+      --accent: #6c63ff;
+      --accent-hover: #5a52d5;
+      --tag-bg: #ede9fe;
+      --tag-text: #5b21b6;
+      --tag-hover-bg: #6c63ff;
+      --tag-hover-text: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 8px 30px rgba(0,0,0,0.08);
+      --toggle-bg: #cbd5e0;
+      --toggle-knob: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1a1d27;
+      --text: #f0f4f8;
+      --subtext: #a0aec0;
+      --accent: #7c73ff;
+      --accent-hover: #6c63ff;
+      --tag-bg: #2d2b55;
+      --tag-text: #c4b5fd;
+      --tag-hover-bg: #7c73ff;
+      --tag-hover-text: #ffffff;
+      --border: #2d3748;
+      --shadow: 0 8px 30px rgba(0,0,0,0.4);
+      --toggle-bg: #6c63ff;
+      --toggle-knob: #ffffff;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: background 0.3s ease;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    /* Toggle */
+    .toggle-wrap {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toggle-label {
+      font-size: 0.75rem;
+      color: var(--subtext);
+      user-select: none;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--toggle-knob);
+      transition: transform 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    [data-theme="dark"] .toggle::after {
+      transform: translateX(20px);
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #a78bfa);
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -1px;
+      user-select: none;
+    }
+
+    /* Name */
+    h1 {
+      font-size: clamp(1.6rem, 5vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.35rem;
+      transition: color 0.3s ease;
+    }
+
+    .role {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Divider */
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, #6c63ff, #a78bfa);
+      border-radius: 999px;
+      margin: 0 auto 1.25rem;
+    }
+
+    /* Bio */
+    .bio {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--subtext);
+      margin-bottom: 1.75rem;
+      transition: color 0.3s ease;
+    }
+
+    /* Skills */
+    .skills-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--subtext);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: default;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .tag:hover {
+      background: var(--tag-hover-bg);
+      color: var(--tag-hover-text);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(108, 99, 255, 0.35);
+    }
+
+    /* Contact */
+    .contact-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(108, 99, 255, 0.4);
+    }
+
+    .contact-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggle-label">Light</span>
+      <button class="toggle" id="theme-toggle" aria-label="Toggle dark/light mode"></button>
+    </div>
+
+    <div class="avatar" aria-hidden="true">P</div>
+
+    <h1>Pranav</h1>
+    <p class="role">Full-Stack Developer</p>
+    <div class="divider"></div>
+
+    <p class="bio">
+      I build clean, performant web experiences from pixel to database.
+      Passionate about thoughtful UI and writing code that others enjoy reading.
+      Always exploring new tools and pushing projects from idea to launch.
+    </p>
+
+    <p class="skills-title">Skills</p>
+    <div class="skills">
+      <span class="tag">JavaScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Node.js</span>
+    </div>
+
+    <a class="contact-btn" href="mailto:pranav@example.com">Contact Me</a>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const label  = document.getElementById('toggle-label');
+    const html   = document.documentElement;
+
+    // Persist preference
+    const saved = localStorage.getItem('theme');
+    if (saved) apply(saved);
+
+    toggle.addEventListener('click', () => {
+      apply(html.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    function apply(theme) {
+      html.dataset.theme = theme;
+      label.textContent  = theme === 'dark' ? 'Dark' : 'Light';
+      localStorage.setItem('theme', theme);
+    }
+  </script>
+</body>
+</html>
